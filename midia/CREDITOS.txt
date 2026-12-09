@@ -13,3 +13,15 @@ v11-diario=pexels.com/video/6948580
 v12-conforto=pexels.com/video/7505755
 v13-cha=pexels.com/video/8677705
 v14-yoga=pexels.com/video/6437952
+
+Fotos Unsplash (licença Unsplash, uso gratuito; créditos não obrigatórios). Arquivos em img/un-*.jpg:
+un-deitada-sono: unsplash.com/photos/LZORjSMFTt8 (ashok acharya)
+un-cha-banco: unsplash.com/photos/cGdgJHH47S4 (Kinga Howard)
+un-cafe-janela: unsplash.com/photos/XxxyAUnRuoQ (Rodrigo Rodrigues)
+un-caderno-escrita: unsplash.com/photos/tcyW6Im5Uug (Marcos Paulo Prado)
+un-caderno-janela: unsplash.com/photos/NXiIVnzBwZ8 (Hannah Olinger)
+un-pescoco-pausa: unsplash.com/photos/TcuE8avK3gs (Ali Shojaei)
+un-mao-pescoco: unsplash.com/photos/AnPwJJ_mEgA (Ali Shojaei)
+un-vinho-cama: unsplash.com/photos/85SSjfHNxM0 (Adam Davis)
+un-cafe-azul: unsplash.com/photos/lAWAEVtPLks (ola szkolda)
+un-gratidao-papel: unsplash.com/photos/VDwINWBdX0Y (Ana Tavares)
