@@ -125,7 +125,7 @@ $("capaFundo").style.backgroundImage = `url(${V.capa})`;
 for (let i = 0; i < 18; i++) { const s = document.createElement("span"); s.style.left = (i * 37 % 100) + "%"; s.style.animationDuration = (7 + (i * 13 % 7)) + "s"; s.style.animationDelay = (-(i * 1.7) % 9) + "s"; s.style.transform = `scale(${0.6 + (i % 4) * 0.25})`; $("poeira").appendChild(s); }
 if (V.capaTexto) $("capaTit").textContent = V.capaTexto;
 if ("aviso" in V) V.aviso ? ($("aviso").textContent = V.aviso) : $("aviso").remove();
-if (V.tag === false) $("tag").remove();
+if (V.tag === false) $("tag")?.remove();
 const raiz = document.documentElement.style;
 if (V.destaque) raiz.setProperty("--amarelo", V.destaque);
 if (V.botaoCor) raiz.setProperty("--verde", V.botaoCor);
