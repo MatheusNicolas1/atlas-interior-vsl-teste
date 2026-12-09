@@ -160,14 +160,26 @@ function imagens(lista, dur) {
 // ---------- legenda palavra por palavra ----------
 function montaLegenda(palavras) {
   const leg = $("leg"); leg.innerHTML = "";
-  palavras.forEach((p) => { const s = document.createElement("span"); s.textContent = p.w + " "; if (p.nome) s.className = "nm"; leg.appendChild(s); p.el = s; });
+  palavras.forEach((p) => { const s = document.createElement("span"); s.textContent = p.w + " "; s.style.display = "none"; if (p.nome) s.className = "nm"; leg.appendChild(s); p.el = s; });
+}
+// fala o nome quando não há gravação para ele (qualquer nome digitado)
+function falaNome(n) {
+  return new Promise((res) => {
+    if (!("speechSynthesis" in window)) return res();
+    const u = new SpeechSynthesisUtterance(n + ",");
+    const voz = speechSynthesis.getVoices();
+    u.voice = voz.find((v) => v.lang === "pt-PT") || voz.find((v) => v.lang.startsWith("pt")) || null;
+    u.lang = "pt-PT"; u.rate = 0.95;
+    u.onend = res; u.onerror = res; setTimeout(res, 2500);
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
 }
 function mostraTrecho(palavras, t) {
   // mostra só o trecho (até ~7 palavras) em que a fala está
   let i = palavras.findIndex((p) => t < p.f); if (i < 0) i = palavras.length - 1;
-  const ini = Math.floor(i / 7) * 7;
+  const ini = Math.floor(i / 4) * 4;
   palavras.forEach((p, k) => {
-    p.el.style.display = k >= ini && k < ini + 7 ? "" : "none";
+    p.el.style.display = t >= 0 && k >= ini && k < ini + 4 ? "" : "none";
     p.el.classList.toggle("dita", t >= p.i);
     p.el.classList.toggle("agora", t >= p.i && t < p.f && !p.nome);
   });
@@ -185,6 +197,7 @@ async function toca(id) {
     palavras.push({ w: nome + ",", i: 0, f: 0.6, nome: true });
     if (nomeAudio) { partes.push({ src: nomeAudio }); offset = await duracao(nomeAudio); palavras[0].f = offset; }
   }
+  if (temNome && !nomeAudio) await falaNome(nome);
   // 2) a fala da cena
   const tempos = await fetch(`audio/${id}.json`).then((r) => r.ok ? r.json() : null).catch(() => null);
   if (tempos) {
