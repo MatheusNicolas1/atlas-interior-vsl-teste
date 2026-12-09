@@ -36,7 +36,7 @@ window.VSL = {
       },
     },
     ombros: {
-      imgs: ["vid:v01-ombros", "pexels-3975588", "prod-003"],
+      imgs: ["vid:v01-ombros", "pexels-3975588", "canva-01"],
       cartao: "Ombros em pausa",
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
@@ -46,16 +46,16 @@ window.VSL = {
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
     limites: {
-      imgs: ["vid:v11-diario", "usr-05", "prod-005"],
+      imgs: ["vid:v11-diario", "usr-05", "canva-02"],
       cartao: "Dizer não, com calma",
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
     apresentacao: {
-      imgs: ["vid:v09-yoga", "prod-009", "ia-02"],
+      imgs: ["vid:v09-yoga", "canva-03", "ia-02"],
       depois: { tipo: "seguir", prox: "problema" },
     },
     problema: {
-      imgs: ["vid:v08-velas", "prod-010", "pexels-4498296"],
+      imgs: ["vid:v08-velas", "canva-04", "pexels-4498296"],
       cartao: "Hábitos guardados",
       depois: { tipo: "seguir", prox: "q2" },
     },
@@ -74,22 +74,22 @@ window.VSL = {
       },
     },
     tempo_2: {
-      imgs: ["vid:v14-yoga", "prod-022", "pexels-9031621"],
+      imgs: ["vid:v14-yoga", "canva-01", "pexels-9031621"],
       cartao: "2 minutos chegam",
       depois: { tipo: "seguir", prox: "mecanismo" },
     },
     tempo_5: {
-      imgs: ["vid:v13-cha", "prod-023", "usr-07"],
+      imgs: ["vid:v13-cha", "canva-02", "usr-07"],
       cartao: "5 minutos completos",
       depois: { tipo: "seguir", prox: "mecanismo" },
     },
     tempo_10: {
-      imgs: ["vid:v02-respira", "prod-048", "pexels-38894730"],
+      imgs: ["vid:v02-respira", "canva-03", "pexels-38894730"],
       cartao: "10 minutos, duas fichas",
       depois: { tipo: "seguir", prox: "mecanismo" },
     },
     mecanismo: {
-      imgs: ["vid:v03-respira", "prod-085", "ia-03"],
+      imgs: ["vid:v03-respira", "canva-04", "ia-03"],
       cartao: "Uma ficha, um momento",
       depois: { tipo: "seguir", prox: "uso" },
     },
@@ -99,7 +99,7 @@ window.VSL = {
     },
     // Pergunta 3: por onde começar
     q3: {
-      imgs: ["vid:v06-sono", "prod-112", "pexels-7445026"],
+      imgs: ["vid:v06-sono", "canva-01", "pexels-7445026"],
       nome: true,
       depois: {
         tipo: "pergunta",
@@ -112,31 +112,31 @@ window.VSL = {
       },
     },
     formato_corpo: {
-      imgs: ["vid:v14-yoga", "prod-115", "usr-09"],
+      imgs: ["vid:v14-yoga", "canva-02", "usr-09"],
       cartao: "Fichas do corpo",
       depois: { tipo: "seguir", prox: "fichas" },
     },
     formato_emocoes: {
-      imgs: ["vid:v11-diario", "prod-116", "ia-04"],
+      imgs: ["vid:v11-diario", "canva-03", "ia-04"],
       cartao: "Fichas de emoções",
       depois: { tipo: "seguir", prox: "fichas" },
     },
     formato_sono: {
-      imgs: ["vid:v05-sono", "prod-007", "usr-06"],
+      imgs: ["vid:v05-sono", "canva-04", "usr-06"],
       cartao: "Fichas de sono",
       depois: { tipo: "seguir", prox: "fichas" },
     },
     fichas: {
-      imgs: ["vid:v08-velas", "prod-001", "pexels-30481063"],
+      imgs: ["vid:v08-velas", "canva-01", "pexels-30481063"],
       cartao: "48 fichas",
       depois: { tipo: "seguir", prox: "categorias" },
     },
     categorias: {
-      imgs: ["vid:v10-chuva", "prod-000", "ia-02"],
+      imgs: ["vid:v10-chuva", "canva-02", "ia-02"],
       depois: { tipo: "seguir", prox: "bonus" },
     },
     bonus: {
-      imgs: ["vid:v12-conforto", "prod-003", "pexels-9031621"],
+      imgs: ["vid:v12-conforto", "canva-03", "pexels-9031621"],
       cartao: "Bónus incluído",
       depois: { tipo: "seguir", prox: "q4" },
     },
@@ -155,12 +155,12 @@ window.VSL = {
       },
     },
     inicio_hoje: {
-      imgs: ["vid:v01-ombros", "prod-000", "ia-01"],
+      imgs: ["vid:v01-ombros", "canva-04", "ia-01"],
       cartao: "Começa hoje",
       depois: { tipo: "seguir", prox: "para_quem" },
     },
     inicio_semana: {
-      imgs: ["vid:v13-cha", "prod-001", "pexels-30481063"],
+      imgs: ["vid:v13-cha", "canva-01", "pexels-30481063"],
       cartao: "Uma ficha por dia",
       depois: { tipo: "seguir", prox: "para_quem" },
     },
@@ -174,7 +174,7 @@ window.VSL = {
       depois: { tipo: "seguir", prox: "fecho" },
     },
     fecho: {
-      imgs: ["vid:v12-conforto", "prod-000", "ia-01"],
+      imgs: ["vid:v12-conforto", "canva-02", "ia-01"],
       nome: true,
       cartao: "O teu guia",
       depois: { tipo: "cta", titulo: "{nome}, o teu guia está pronto", botao: "Quero meu guia", pequeno: "Garantia de 14 dias" },
