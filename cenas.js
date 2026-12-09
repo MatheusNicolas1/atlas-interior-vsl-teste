@@ -26,8 +26,8 @@ window.VSL = {
         titulo: "O que pesa mais no teu dia?",
         opcoes: [
           { txt: "Ombros e pescoço travados", prox: "ombros" },
-          { txt: "A cabeça não desliga", prox: "cabeca" },
-          { txt: "Cansaço que não passa", prox: "cansaco" },
+          { txt: "A cabeça não desliga à noite", prox: "cabeca" },
+          { txt: "Dizer não sem sentir culpa", prox: "limites" },
         ],
       },
     },
@@ -39,7 +39,7 @@ window.VSL = {
       imgs: ["prod-009", "prod-010", "pexels-38894730"],
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
-    cansaco: {
+    limites: {
       imgs: ["usr-04", "pexels-3975588", "ia-04"],
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
