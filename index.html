@@ -20,6 +20,8 @@
   .img.alt.on { animation-name: kb2; }
   @keyframes kb2 { from { transform: scale(1.16) translate(2%, 1%); } to { transform: scale(1.04) translate(0, 0); } }
   .img.alt2.on { animation-name: kb3; }
+  video.img { object-fit: cover; }
+  video.img.on { animation: none; }
   @keyframes kb3 { from { transform: scale(1.1) rotate(-.6deg) translate(-1%, 0); } to { transform: scale(1.02) rotate(0) translate(0, 0); } }
   .sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 100%); pointer-events: none; }
 
@@ -149,12 +151,14 @@ function imagens(lista, dur) {
   const box = $("imgs"); box.innerHTML = "";
   const cada = dur / lista.length;
   lista.forEach((src, i) => {
-    const d = document.createElement("div");
+    const ehVideo = src.startsWith("vid:");
+    const d = ehVideo ? document.createElement("video") : document.createElement("div");
     d.className = "img" + (i % 3 === 2 ? " alt2" : i % 2 ? " alt" : "");
-    d.style.backgroundImage = `url(img/${src}.jpg)`;
+    if (ehVideo) { d.src = `midia/${src.slice(4)}.mp4`; d.muted = true; d.loop = true; d.playsInline = true; d.autoplay = true; d.preload = "auto"; }
+    else d.style.backgroundImage = `url(img/${src}.jpg)`;
     d.style.setProperty("--dur", (cada + 1.2) + "s");
     box.appendChild(d);
-    setTimeout(() => { box.querySelectorAll(".img.on").forEach((x) => x !== d && setTimeout(() => x.classList.remove("on"), 900)); d.classList.add("on"); }, i * cada * 1000);
+    setTimeout(() => { if (ehVideo) d.play().catch(() => {}); box.querySelectorAll(".img.on").forEach((x) => x !== d && setTimeout(() => x.classList.remove("on"), 900)); d.classList.add("on"); }, i * cada * 1000);
   });
 }
 

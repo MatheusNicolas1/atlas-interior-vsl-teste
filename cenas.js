@@ -18,12 +18,12 @@ window.VSL = {
           "Carla", "Helena", "Teresa", "Filipa", "Marta", "Leonor", "Susana", "Cláudia", "Patrícia", "Andreia"],
   cenas: {
     abertura: {
-      imgs: ["ia-02", "usr-01", "pexels-30481063"],
+      imgs: ["vid:v12-conforto", "ia-01", "usr-01"],
       depois: { tipo: "nome", prox: "pergunta" },
     },
     // Pergunta 1: o que pesa
     pergunta: {
-      imgs: ["ia-03", "usr-02", "pexels-37663846"],
+      imgs: ["vid:v04-estresse", "usr-02", "pexels-30481063"],
       nome: true,
       depois: {
         tipo: "pergunta",
@@ -36,32 +36,32 @@ window.VSL = {
       },
     },
     ombros: {
-      imgs: ["prod-022", "prod-023", "usr-03"],
+      imgs: ["vid:v01-ombros", "pexels-3975588", "prod-003"],
       cartao: "Ombros em pausa",
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
     cabeca: {
-      imgs: ["prod-009", "prod-010", "pexels-38894730"],
+      imgs: ["vid:v05-sono", "usr-04", "pexels-8455696"],
       cartao: "Mente em pausa",
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
     limites: {
-      imgs: ["usr-04", "pexels-3975588", "ia-04"],
+      imgs: ["vid:v11-diario", "usr-05", "prod-005"],
       cartao: "Dizer não, com calma",
       depois: { tipo: "seguir", prox: "apresentacao" },
     },
     apresentacao: {
-      imgs: ["prod-000", "prod-001", "ia-01"],
+      imgs: ["vid:v09-yoga", "prod-009", "ia-02"],
       depois: { tipo: "seguir", prox: "problema" },
     },
     problema: {
-      imgs: ["usr-05", "pexels-4498296", "prod-003"],
+      imgs: ["vid:v08-velas", "prod-010", "pexels-4498296"],
       cartao: "Hábitos guardados",
       depois: { tipo: "seguir", prox: "q2" },
     },
     // Pergunta 2: tempo disponível
     q2: {
-      imgs: ["usr-06", "pexels-7445026", "ia-02"],
+      imgs: ["vid:v10-chuva", "usr-06", "pexels-6144299"],
       nome: true,
       depois: {
         tipo: "pergunta",
@@ -74,32 +74,32 @@ window.VSL = {
       },
     },
     tempo_2: {
-      imgs: ["usr-07", "pexels-8455696"],
+      imgs: ["vid:v14-yoga", "prod-022", "pexels-9031621"],
       cartao: "2 minutos chegam",
       depois: { tipo: "seguir", prox: "mecanismo" },
     },
     tempo_5: {
-      imgs: ["prod-003", "prod-005", "pexels-6144299"],
+      imgs: ["vid:v13-cha", "prod-023", "usr-07"],
       cartao: "5 minutos completos",
       depois: { tipo: "seguir", prox: "mecanismo" },
     },
     tempo_10: {
-      imgs: ["prod-112", "pexels-9031621"],
+      imgs: ["vid:v02-respira", "prod-048", "pexels-38894730"],
       cartao: "10 minutos, duas fichas",
       depois: { tipo: "seguir", prox: "mecanismo" },
     },
     mecanismo: {
-      imgs: ["prod-005", "prod-006", "pexels-6144299"],
+      imgs: ["vid:v03-respira", "prod-085", "ia-03"],
       cartao: "Uma ficha, um momento",
       depois: { tipo: "seguir", prox: "uso" },
     },
     uso: {
-      imgs: ["usr-06", "pexels-7445026", "ia-02"],
+      imgs: ["vid:v07-cha", "usr-03", "pexels-37663846"],
       depois: { tipo: "seguir", prox: "q3" },
     },
     // Pergunta 3: por onde começar
     q3: {
-      imgs: ["ia-03", "usr-03", "pexels-38894730"],
+      imgs: ["vid:v06-sono", "prod-112", "pexels-7445026"],
       nome: true,
       depois: {
         tipo: "pergunta",
@@ -112,37 +112,37 @@ window.VSL = {
       },
     },
     formato_corpo: {
-      imgs: ["prod-022", "prod-023"],
+      imgs: ["vid:v14-yoga", "prod-115", "usr-09"],
       cartao: "Fichas do corpo",
       depois: { tipo: "seguir", prox: "fichas" },
     },
     formato_emocoes: {
-      imgs: ["prod-009", "prod-010"],
+      imgs: ["vid:v11-diario", "prod-116", "ia-04"],
       cartao: "Fichas de emoções",
       depois: { tipo: "seguir", prox: "fichas" },
     },
     formato_sono: {
-      imgs: ["prod-006", "usr-05"],
+      imgs: ["vid:v05-sono", "prod-007", "usr-06"],
       cartao: "Fichas de sono",
       depois: { tipo: "seguir", prox: "fichas" },
     },
     fichas: {
-      imgs: ["prod-007", "prod-009", "prod-010", "prod-022", "prod-023"],
+      imgs: ["vid:v08-velas", "prod-001", "pexels-30481063"],
       cartao: "48 fichas",
       depois: { tipo: "seguir", prox: "categorias" },
     },
     categorias: {
-      imgs: ["prod-003", "prod-005", "usr-07", "pexels-8455696"],
+      imgs: ["vid:v10-chuva", "prod-000", "ia-02"],
       depois: { tipo: "seguir", prox: "bonus" },
     },
     bonus: {
-      imgs: ["prod-112", "prod-115", "prod-116", "usr-08", "pexels-9031621"],
+      imgs: ["vid:v12-conforto", "prod-003", "pexels-9031621"],
       cartao: "Bónus incluído",
       depois: { tipo: "seguir", prox: "q4" },
     },
     // Pergunta 4: quando começar
     q4: {
-      imgs: ["ia-04", "usr-09"],
+      imgs: ["vid:v03-respira", "usr-08", "pexels-37663846"],
       nome: true,
       depois: {
         tipo: "pergunta",
@@ -155,26 +155,26 @@ window.VSL = {
       },
     },
     inicio_hoje: {
-      imgs: ["prod-000", "ia-01"],
+      imgs: ["vid:v01-ombros", "prod-000", "ia-01"],
       cartao: "Começa hoje",
       depois: { tipo: "seguir", prox: "para_quem" },
     },
     inicio_semana: {
-      imgs: ["prod-001", "pexels-30481063"],
+      imgs: ["vid:v13-cha", "prod-001", "pexels-30481063"],
       cartao: "Uma ficha por dia",
       depois: { tipo: "seguir", prox: "para_quem" },
     },
     inicio_depois: {
-      imgs: ["usr-08", "pexels-37663846"],
+      imgs: ["vid:v06-sono", "usr-08", "pexels-37663846"],
       cartao: "No teu ritmo",
       depois: { tipo: "seguir", prox: "para_quem" },
     },
     para_quem: {
-      imgs: ["prod-006", "usr-09", "pexels-9031621"],
+      imgs: ["vid:v04-estresse", "usr-01", "ia-03"],
       depois: { tipo: "seguir", prox: "fecho" },
     },
     fecho: {
-      imgs: ["prod-000", "ia-01", "ia-03"],
+      imgs: ["vid:v12-conforto", "prod-000", "ia-01"],
       nome: true,
       cartao: "O teu guia",
       depois: { tipo: "cta", titulo: "{nome}, o teu guia está pronto", botao: "Quero meu guia", pequeno: "Garantia de 14 dias" },

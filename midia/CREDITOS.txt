@@ -1,0 +1,15 @@
+Vídeos: Pexels (licença gratuita Pexels, uso comercial permitido, sem atribuição obrigatória). IDs:
+v01-ombros=pexels.com/video/8477493
+v02-respira=pexels.com/video/6521502
+v03-respira=pexels.com/video/9039054
+v04-estresse=pexels.com/video/6382082
+v05-sono=pexels.com/video/6598884
+v06-sono=pexels.com/video/7593906
+v07-cha=pexels.com/video/6967764
+v08-velas=pexels.com/video/6961633
+v09-yoga=pexels.com/video/6688009
+v10-chuva=pexels.com/video/6297714
+v11-diario=pexels.com/video/6948580
+v12-conforto=pexels.com/video/7505755
+v13-cha=pexels.com/video/8677705
+v14-yoga=pexels.com/video/6437952
