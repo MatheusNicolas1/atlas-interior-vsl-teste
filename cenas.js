@@ -8,7 +8,7 @@ window.VSL = {
   checkout: "https://buy.stripe.com/test_eVq28r85Q0kDfky4kT5Ne00",
   capa: "img/ia-01.jpg",
   capaTexto: "Um dia cheio deixa marcas no corpo",
-  inicio: "abertura",
+  inicio: "video_inicio",
   destaque: "#f5cf6b",
   botaoCor: "linear-gradient(135deg, #5f7a52, #8fa67f)",
   botaoTexto: "#ffffff",
@@ -57,8 +57,11 @@ window.VSL = {
     problema: {
       imgs: ["vid:v08-velas", "canva-04", "un-vinho-cama"],
       cartao: "Hábitos guardados",
-      depois: { tipo: "seguir", prox: "q2" },
+      depois: { tipo: "seguir", prox: "video_meio" },
     },
+    video_inicio: { video: "midia/canva-inicio.mp4", depois: { tipo: "seguir", prox: "abertura" } },
+    video_meio: { video: "midia/canva-meio.mp4", depois: { tipo: "seguir", prox: "q2" } },
+    video_fim: { video: "midia/canva-fim.mp4", depois: { tipo: "seguir", prox: "fecho" } },
     // Pergunta 2: tempo disponível
     q2: {
       imgs: ["vid:v10-chuva", "un-cafe-azul", "un-gratidao-papel"],
@@ -171,7 +174,7 @@ window.VSL = {
     },
     para_quem: {
       imgs: ["vid:v04-estresse", "un-pescoco-pausa", "ia-03"],
-      depois: { tipo: "seguir", prox: "fecho" },
+      depois: { tipo: "seguir", prox: "video_fim" },
     },
     fecho: {
       imgs: ["vid:v12-conforto", "canva-02", "ia-01"],

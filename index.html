@@ -193,6 +193,7 @@ function mostraTrecho(palavras, t) {
 // ---------- tocar uma cena ----------
 async function toca(id) {
   cena = V.cenas[id]; cancelAnimationFrame(raf);
+  if (cena.video) return tocaVideo();
   const temNome = cena.nome && nome;
   let palavras = [];
   let offset = 0;
@@ -249,6 +250,15 @@ function falaNavegador(id, temNome) {
 
 // ---------- o que vem depois ----------
 function progresso() { feitas++; $("prog").style.width = Math.min(100, feitas / totalCenas * 100) + "%"; }
+// clipe de vídeo em tela cheia (sem narração): ao terminar, segue o caminho da cena
+function tocaVideo() {
+  const box = $("imgs"); box.innerHTML = ""; $("leg").innerHTML = "";
+  const v = document.createElement("video");
+  v.className = "img on"; v.playsInline = true; v.src = cena.video;
+  v.onended = () => depois(); v.onerror = () => depois();
+  box.appendChild(v);
+  v.play().catch(() => { v.muted = true; v.play().catch(() => depois()); });
+}
 function depois() {
   progresso();
   let d = cena.depois;
