@@ -27,11 +27,11 @@ window.VSL = {
       nome: true,
       depois: {
         tipo: "pergunta",
-        titulo: "O que pesa mais no teu dia?",
+        titulo: "Onde é que o teu dia ficou guardado?",
         opcoes: [
-          { txt: "Ombros e pescoço travados", prox: "ombros" },
-          { txt: "A cabeça não desliga à noite", prox: "cabeca" },
-          { txt: "Dizer não sem sentir culpa", prox: "limites" },
+          { txt: "Nos ombros", prox: "ombros" },
+          { txt: "Na cabeça à noite", prox: "cabeca" },
+          { txt: "Numa preocupação que não sai", prox: "limites" },
         ],
       },
     },
@@ -177,7 +177,7 @@ window.VSL = {
       imgs: ["vid:v12-conforto", "canva-02", "ia-01"],
       nome: true,
       cartao: "O teu guia",
-      depois: { tipo: "cta", titulo: "{nome}, o teu guia está pronto", botao: "Quero meu guia", pequeno: "Garantia de 14 dias" },
+      depois: { tipo: "cta", titulo: "{nome}, começa pela ficha que fala com o teu dia", botao: "Quero meu guia", pequeno: "Garantia de 14 dias" },
     },
   },
 };
