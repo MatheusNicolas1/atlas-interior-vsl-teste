@@ -157,26 +157,16 @@ window.VSL = {
     inicio_hoje: {
       imgs: ["prod-000", "ia-01"],
       cartao: "Começa hoje",
-      depois: { tipo: "seguir", prox: "preco" },
+      depois: { tipo: "seguir", prox: "para_quem" },
     },
     inicio_semana: {
       imgs: ["prod-001", "pexels-30481063"],
       cartao: "Uma ficha por dia",
-      depois: { tipo: "seguir", prox: "preco" },
+      depois: { tipo: "seguir", prox: "para_quem" },
     },
     inicio_depois: {
       imgs: ["usr-08", "pexels-37663846"],
       cartao: "No teu ritmo",
-      depois: { tipo: "seguir", prox: "preco" },
-    },
-    preco: {
-      imgs: ["ia-04", "usr-09", "pexels-30481063"],
-      cartao: "18,99 €",
-      depois: { tipo: "seguir", prox: "garantia" },
-    },
-    garantia: {
-      imgs: ["prod-006", "prod-001", "pexels-37663846"],
-      cartao: "14 dias para desistir",
       depois: { tipo: "seguir", prox: "para_quem" },
     },
     para_quem: {
@@ -187,7 +177,7 @@ window.VSL = {
       imgs: ["prod-000", "ia-01", "ia-03"],
       nome: true,
       cartao: "O teu guia",
-      depois: { tipo: "cta", titulo: "{nome}, o teu guia está pronto", botao: "Quero as 48 fichas" },
+      depois: { tipo: "cta", titulo: "{nome}, o teu guia está pronto", botao: "Quero meu guia", pequeno: "Garantia de 14 dias" },
     },
   },
 };

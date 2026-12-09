@@ -50,6 +50,7 @@
   .opc:hover, .opc:focus-visible { background: rgba(255,255,255,.2); outline: none; }
   .opc:active { transform: scale(.98); }
   .cta { animation: pulsa 1.6s ease-in-out infinite; }
+  .peq { margin: 10px 0 0; text-align: center; font-size: 12px; font-weight: 300; letter-spacing: .04em; opacity: .8; min-height: 1em; }
   @keyframes pulsa { 50% { transform: scale(1.035); } }
 
   .capa { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; text-align: center; }
@@ -108,7 +109,7 @@
     </form>
   </div>
   <div class="painel" id="pPerg"><div class="card"><h2 id="pTit"></h2><div id="pOps"></div></div></div>
-  <div class="painel" id="pCta"><div class="card"><h2 id="cTit"></h2><a class="btn cta" id="cBtn" target="_top"></a></div></div>
+  <div class="painel" id="pCta"><div class="card"><h2 id="cTit"></h2><a class="btn cta" id="cBtn" target="_top"></a><p class="peq" id="cPeq"></p></div></div>
 
   <div class="capa" id="capa" role="button" aria-label="Assistir ao vídeo">
     <div class="fundo" id="capaFundo"></div>
@@ -261,15 +262,13 @@ function depois() {
   if (d.tipo === "cta") {
     $("cTit").textContent = d.titulo ? (nome ? d.titulo.replace("{nome}", nome) : d.titulo.replace("{nome}, ", "").replace(/^./, (c) => c.toUpperCase())) : (nome ? `${nome}, seu plano está pronto` : "Seu plano está pronto");
     const url = new URL(V.checkout); new URLSearchParams(location.search).forEach((v, k) => url.searchParams.set(k, v));
-    $("cBtn").href = url.toString(); $("cBtn").textContent = d.botao; $("pCta").classList.add("on");
+    $("cBtn").href = url.toString(); $("cBtn").textContent = d.botao; $("cPeq").textContent = d.pequeno || ""; $("pCta").classList.add("on");
   }
 }
 function escolheNome(prox) {
   const bruto = $("nome").value.trim().split(/\s+/)[0] || "";
   nome = bruto ? bruto[0].toUpperCase() + bruto.slice(1).toLowerCase() : "";
-  const conhecido = NOMES.get(sem(nome));
-  nomeAudio = conhecido ? `audio/nomes/${sem(conhecido)}.mp3` : null;
-  if (conhecido) nome = conhecido;
+  nomeAudio = null; // qualquer nome é lido pela voz do aparelho (falaNome)
   $("pNome").classList.remove("on"); $("leg").innerHTML = "";
   toca(prox);
 }
