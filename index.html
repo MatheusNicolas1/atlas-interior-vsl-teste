@@ -19,22 +19,30 @@
   @keyframes kb { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(-2%, -2%); } }
   .img.alt.on { animation-name: kb2; }
   @keyframes kb2 { from { transform: scale(1.16) translate(2%, 1%); } to { transform: scale(1.04) translate(0, 0); } }
+  .img.alt2.on { animation-name: kb3; }
+  @keyframes kb3 { from { transform: scale(1.1) rotate(-.6deg) translate(-1%, 0); } to { transform: scale(1.02) rotate(0) translate(0, 0); } }
   .sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 100%); pointer-events: none; }
 
   .barra { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,.18); z-index: 5; }
   .barra i { display: block; height: 100%; width: 0; background: var(--amarelo); transition: width .3s linear; }
 
-  .legenda { position: absolute; left: 7%; right: 7%; bottom: 13%; text-align: center; font-weight: 400; font-size: clamp(20px, 5.6vw, 29px); line-height: 1.25; letter-spacing: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 18px rgba(0,0,0,.75); z-index: 4; min-height: 2.5em; }
-  .legenda span { opacity: .55; transition: opacity .12s, color .12s; }
+  .legenda { position: absolute; left: 7%; right: 7%; bottom: 13%; text-align: center; font-weight: 700; font-size: clamp(24px, 6.6vw, 34px); -webkit-text-stroke: .5px rgba(0,0,0,.45); line-height: 1.25; letter-spacing: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 2px 18px rgba(0,0,0,.75); z-index: 4; min-height: 2.5em; }
+  .legenda span { display: inline-block; padding: 1px 5px; border-radius: 8px; opacity: .55; transition: opacity .12s, color .15s, transform .18s, background .18s; }
   .legenda span.dita { opacity: 1; }
-  .legenda span.agora { opacity: 1; color: var(--amarelo); }
+  .legenda span.agora { opacity: 1; color: var(--amarelo); transform: scale(1.12); background: rgba(0,0,0,.35); }
+  .cartao { position: absolute; top: 22%; left: 6%; right: 6%; z-index: 6; text-align: center; font-family: "Cormorant", Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(26px, 7.4vw, 40px); line-height: 1.12; color: #fff6dc; overflow-wrap: anywhere; hyphens: auto; pointer-events: none; opacity: 0; transform: scale(.7); }
+  .cartao.on { animation: cartao-in .6s cubic-bezier(.2,1.4,.4,1) both, cartao-out .45s ease 2.15s forwards; }
+  .cartao::after { content: ""; display: block; width: 46px; height: 2px; margin: 10px auto 0; background: var(--amarelo); border-radius: 2px; }
+  @keyframes cartao-in { from { opacity: 0; transform: scale(.7) translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes cartao-out { to { opacity: 0; transform: translateY(-10px); } }
+  @keyframes entra { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
   .legenda .nm { color: var(--amarelo); opacity: 1; }
 
   .painel { position: absolute; inset: 0; z-index: 8; display: grid; place-items: end center; padding: 0 6% 14%; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
   .painel.on { opacity: 1; pointer-events: auto; }
   .card { width: 100%; background: var(--vidro); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; padding: 20px; transform: translateY(14px); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .painel.on .card { transform: none; }
-  .card h2 { margin: 0 0 14px; font-size: 21px; font-weight: 500; line-height: 1.2; }
+  .card h2 { margin: 0 0 14px; font-size: clamp(18px, 5.2vw, 22px); font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
   .card input { width: 100%; font: inherit; font-size: 18px; padding: 15px 16px; border-radius: 14px; border: 0; background: #fff; color: #111; }
   .btn { display: block; width: 100%; margin-top: 12px; font: inherit; font-size: 17px; font-weight: 500; padding: 16px; border: 0; border-radius: 14px; background: var(--verde); color: var(--btxt, #fff); cursor: pointer; text-align: center; text-decoration: none; transition: transform .15s; }
   .btn:active { transform: scale(.97); }
@@ -88,6 +96,7 @@
   <div class="sombra"></div>
   <div class="barra"><i id="prog"></i></div>
   
+  <div class="cartao" id="cartao" aria-hidden="true"></div>
   <div class="legenda" id="leg" aria-live="polite"></div>
   <div class="aviso" id="aviso">Conteúdo educativo de bem-estar. Não substitui consulta com profissional de saúde.</div>
 
@@ -118,7 +127,7 @@ const V = window.VSL, $ = (id) => document.getElementById(id);
 const sem = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 const NOMES = new Map(V.nomes.map((n) => [sem(n), n]));
 let nome = "", nomeAudio = null, cena = null, audio = new Audio(), raf = 0;
-const totalCenas = 14; let feitas = 0;
+const totalCenas = Object.keys(V.cenas).length; let feitas = 0; let cartaoT = 0;
 
 document.title = V.produto || "Vídeo";
 $("capaFundo").style.backgroundImage = `url(${V.capa})`;
@@ -140,7 +149,7 @@ function imagens(lista, dur) {
   const cada = dur / lista.length;
   lista.forEach((src, i) => {
     const d = document.createElement("div");
-    d.className = "img" + (i % 2 ? " alt" : "");
+    d.className = "img" + (i % 3 === 2 ? " alt2" : i % 2 ? " alt" : "");
     d.style.backgroundImage = `url(img/${src}.jpg)`;
     d.style.setProperty("--dur", (cada + 1.2) + "s");
     box.appendChild(d);
@@ -187,6 +196,7 @@ async function toca(id) {
   }
   const total = palavras[palavras.length - 1].f + 0.3;
   montaLegenda(palavras); imagens(cena.imgs, total);
+  if (cena.cartao) mostraCartao(cena.cartao);
   let t0 = null;
   const passo = () => {
     const t = t0 == null ? 0 : (performance.now() - t0) / 1000;
@@ -199,6 +209,11 @@ async function toca(id) {
   }
   cancelAnimationFrame(raf); mostraTrecho(palavras, 1e9);
   depois();
+}
+function mostraCartao(texto) {
+  const c = $("cartao"); c.textContent = texto;
+  c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
+  clearTimeout(cartaoT); cartaoT = setTimeout(() => c.classList.remove("on"), 2800);
 }
 function duracao(src) { return new Promise((r) => { const a = new Audio(src); a.onloadedmetadata = () => r(a.duration); a.onerror = () => r(0); }); }
 
@@ -224,7 +239,7 @@ function depois() {
   if (d.tipo === "nome") { $("pNome").classList.add("on"); setTimeout(() => $("nome").focus(), 350); $("fNome").onsubmit = (e) => { e.preventDefault(); escolheNome(d.prox); }; return; }
   if (d.tipo === "pergunta") {
     $("pTit").textContent = d.titulo; $("pOps").innerHTML = "";
-    d.opcoes.forEach((o) => { const b = document.createElement("button"); b.className = "opc"; b.textContent = o.txt; b.onclick = () => { $("pPerg").classList.remove("on"); $("leg").innerHTML = ""; toca(o.prox); }; $("pOps").appendChild(b); });
+    d.opcoes.forEach((o, k) => { const b = document.createElement("button"); b.className = "opc"; b.textContent = o.txt; b.style.animation = `entra .45s ${k * 0.1}s both`; b.onclick = () => { $("pPerg").classList.remove("on"); $("leg").innerHTML = ""; toca(o.prox); }; $("pOps").appendChild(b); });
     $("pPerg").classList.add("on"); return;
   }
   if (d.tipo === "pagamento" && window.abrePagamento) return window.abrePagamento(d, nome);
