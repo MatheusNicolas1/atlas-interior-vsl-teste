@@ -51,6 +51,9 @@
   .opc { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; text-align: left; margin-top: 10px; font-family: "Montserrat", system-ui, sans-serif; font-size: clamp(15px, 4.2vw, 17px); font-weight: 400; line-height: 1.25; padding: 14px 16px; touch-action: manipulation; border-radius: 14px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; transition: background .2s, transform .15s; }
   .opc:hover, .opc:focus-visible { background: rgba(255,255,255,.2); outline: none; }
   .opc:active { transform: scale(.98); }
+  .opc.sel { background: var(--amarelo); color: #2a1c04; border-color: transparent; transform: scale(.98); }
+  #veu { position: absolute; inset: 0; z-index: 7; background: #000; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  #veu.on { opacity: .9; }
   .cta { animation: pulsa 1.6s ease-in-out infinite; }
   .peq { margin: 10px 0 0; text-align: center; font-size: 12px; font-weight: 300; letter-spacing: .04em; opacity: .8; min-height: 1em; }
   @keyframes pulsa { 50% { transform: scale(1.035); } }
@@ -97,6 +100,7 @@
 <div class="tela" id="tela">
   <div id="imgs"></div>
   <div class="sombra"></div>
+  <div id="veu"></div>
   <div class="barra"><i id="prog"></i></div>
   
   <div class="cartao" id="cartao" aria-hidden="true"></div>
@@ -191,8 +195,14 @@ function mostraTrecho(palavras, t) {
 }
 
 // ---------- tocar uma cena ----------
+// véu escuro curto entre cenas (transição suave, sem cortar seco)
+function veu() {
+  const v = $("veu"); v.classList.add("on");
+  return new Promise((r) => setTimeout(() => { v.classList.remove("on"); r(); }, 260));
+}
 async function toca(id) {
   cena = V.cenas[id]; cancelAnimationFrame(raf);
+  await veu();
   if (cena.video) return tocaVideo();
   const temNome = cena.nome && nome;
   let palavras = [];
@@ -267,7 +277,7 @@ function depois() {
   if (d.tipo === "nome") { $("pNome").classList.add("on"); setTimeout(() => $("nome").focus(), 350); $("fNome").onsubmit = (e) => { e.preventDefault(); escolheNome(d.prox); }; return; }
   if (d.tipo === "pergunta") {
     $("pTit").textContent = d.titulo; $("pOps").innerHTML = "";
-    d.opcoes.forEach((o, k) => { const b = document.createElement("button"); b.className = "opc"; b.textContent = o.txt; b.style.animation = `entra .45s ${k * 0.1}s both`; b.onclick = () => { $("pPerg").classList.remove("on"); $("leg").innerHTML = ""; toca(o.prox); }; $("pOps").appendChild(b); });
+    d.opcoes.forEach((o, k) => { const b = document.createElement("button"); b.className = "opc"; b.textContent = o.txt; b.style.animation = `entra .45s ${k * 0.1}s both`; b.onclick = () => { if (b.classList.contains("sel")) return; b.classList.add("sel"); setTimeout(() => { $("pPerg").classList.remove("on"); $("leg").innerHTML = ""; toca(o.prox); }, 260); }; $("pOps").appendChild(b); });
     $("pPerg").classList.add("on"); return;
   }
   if (d.tipo === "pagamento" && window.abrePagamento) return window.abrePagamento(d, nome);
