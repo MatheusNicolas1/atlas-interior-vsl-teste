@@ -10,6 +10,8 @@ window.VSL = {
   capaTexto: "Um dia cheio deixa marcas no corpo",
   inicio: "video_inicio",
   destaque: "#f5cf6b",
+  // trilha de fundo, sintetizada (original, sem licença de terceiro); volume baixo para não tomar a narração
+  musica: { src: "audio/fundo-relaxamento.mp3", volume: 0.6 },
   botaoCor: "linear-gradient(135deg, #5f7a52, #8fa67f)",
   botaoTexto: "#ffffff",
   aviso: "Conteúdo educativo de bem-estar. Não substitui consulta com profissional de saúde.",
