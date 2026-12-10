@@ -180,7 +180,7 @@ window.VSL = {
       imgs: ["vid:v12-conforto", "canva-02", "ia-01"],
       nome: true,
       cartao: "O teu guia",
-      depois: { tipo: "cta", titulo: "{nome}, começa pela ficha que fala com o teu dia", botao: "Quero meu guia", pequeno: "Garantia de 14 dias" },
+      depois: { tipo: "cta", titulo: "{nome}, começa pela ficha que fala com o teu dia", botao: "Quero as 48 fichas", pequeno: "Garantia de 14 dias" },
     },
   },
 };
